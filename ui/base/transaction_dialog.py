@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (QDialog,
                                QPushButton,
                                QSizePolicy)
 
-__author__ = "COMP-2327 Faculty"
+__author__ = "Abhimanyu"
 __version__ = "1.0.0"
 
 class TransactionDialog(QDialog):

@@ -1,5 +1,11 @@
 """Defines the ClientServicesWindow class."""
 
+from decimal import Decimal
+
+from PySide6.QtCore import Qt, Slot
+from PySide6.QtWidgets import QTableWidgetItem
+
+from account.account_status import AccountStatus
 from ui.base.main_window import MainWindow
 
 __author__ = "Abhimanyu"
@@ -8,17 +14,33 @@ __version__ = "1.0.0"
 class ClientServicesWindow(MainWindow):
     """Represents a window for looking up clients and their accounts."""
 
+    ACCOUNT_STATUSES = {
+        "1": AccountStatus.ACTIVE,
+        "2": AccountStatus.INACTIVE,
+        "3": AccountStatus.CLOSED,
+        "4": AccountStatus.FROZEN
+    }
+    """Maps the status digit in the account data to an AccountStatus"""
+
     def __init__(self) -> None:
         """Initializes a new instance of the ClientServicesWindow class."""
 
         super().__init__()
 
-        self.setWindowTitle("Yarrow-Mullein Bank :: Client Services")
+        self.setWindowTitle("Yarrow-Mullin Bank :: Client Services")
         self.__clients = self.__load_client_data()
         self.__initialize_widgets()
 
     def __initialize_widgets(self) -> None:
         """Init the widgets in the window"""
+
+        # handle client search
+        self._client_number_line_edit.textChanged.connect(self.__on_client_number_changed)
+        self._search_button.clicked.connect(self.__on_search_button_clicked)
+
+        # handle menu actions
+        self._exit_action.triggered.connect(self.__on_exit_action_triggered)
+        self._clear_action.triggered.connect(self.__on_clear_action_triggered)
 
         self.__reset_user_interface()
 
@@ -34,6 +56,76 @@ class ClientServicesWindow(MainWindow):
         self._account_table.setRowCount(0)
 
         self._client_number_line_edit.setFocus()
+
+    def __add_account_row(self, account: list[str]) -> None:
+        """Adds a row to the accounts table.
+
+        Args:
+            account (list[str]): The account data for the row.
+        """
+
+        row = self._account_table.rowCount()
+        self._account_table.insertRow(row)
+
+        number_item = QTableWidgetItem(account[0])
+        number_item.setTextAlignment(Qt.AlignmentFlag.AlignLeft |
+                                     Qt.AlignmentFlag.AlignVCenter)
+
+        balance_item = QTableWidgetItem(f"${Decimal(account[2]):,.2f}")
+        balance_item.setTextAlignment(Qt.AlignmentFlag.AlignRight |
+                                      Qt.AlignmentFlag.AlignVCenter)
+
+        status = self.ACCOUNT_STATUSES[account[3]]
+        status_item = QTableWidgetItem(status.name)
+        status_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self._account_table.setItem(row, 0, number_item)
+        self._account_table.setItem(row, 1, balance_item)
+        self._account_table.setItem(row, 2, status_item)
+
+    @Slot()
+    def __on_client_number_changed(self) -> None:
+        """Handles the textChanged event of the client number line edit."""
+
+        self.__reset_user_interface()
+
+    @Slot()
+    def __on_search_button_clicked(self) -> None:
+        """Handles the clicked event of the search button."""
+
+        self._client_number_line_edit.setFocus()
+        self._client_number_line_edit.selectAll()
+
+        client_number = self._client_number_line_edit.text().strip()
+        found_client = None
+
+        for client in self.__clients:
+            if client[0] == client_number:
+                found_client = client
+
+        if not found_client:
+            self._search_error_label.setText("Client not found")
+            self._search_error_label.setVisible(True)
+        else:
+            self._search_button.setEnabled(False)
+            self._name_label.setText(f"{found_client[1]} {found_client[2]}")
+            self._email_label.setText(found_client[3])
+
+            for account in found_client[4]:
+                self.__add_account_row(account)
+
+    @Slot()
+    def __on_exit_action_triggered(self) -> None:
+        """Handles the triggered event of the exit action."""
+
+        self.close()
+
+    @Slot()
+    def __on_clear_action_triggered(self) -> None:
+        """Handles the triggered event of the clear action."""
+
+        self._client_number_line_edit.setText("")
+        self.__reset_user_interface()
 
     def __load_client_data(self) -> list[list]:
         """Loads client data.

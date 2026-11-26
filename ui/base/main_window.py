@@ -1,6 +1,6 @@
 """Defines the MainWindow class."""
 
-__author__ = "COMP-2327 Faculty"
+__author__ = "Abhimanyu"
 __version__ = "1.0.0"
 
 from PySide6.QtCore import Qt
