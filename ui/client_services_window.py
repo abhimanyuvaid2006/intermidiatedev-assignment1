@@ -6,6 +6,8 @@ from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import QTableWidgetItem
 
 from account.account_status import AccountStatus
+from account.bank_account import BankAccount
+from client.client import Client
 from ui.base.main_window import MainWindow
 
 __author__ = "Abhimanyu"
@@ -27,8 +29,9 @@ class ClientServicesWindow(MainWindow):
 
         super().__init__()
 
-        self.setWindowTitle("Yarrow-Mullin Bank :: Client Services")
+        self.setWindowTitle("Yarrow-Mullein Bank :: Client Services")
         self.__clients = self.__load_client_data()
+        self.__current_client = None
         self.__initialize_widgets()
 
     def __initialize_widgets(self) -> None:
@@ -37,6 +40,9 @@ class ClientServicesWindow(MainWindow):
         # handle client search
         self._client_number_line_edit.textChanged.connect(self.__on_client_number_changed)
         self._search_button.clicked.connect(self.__on_search_button_clicked)
+
+        # handle account table
+        self._account_table.cellDoubleClicked.connect(self.__on_account_double_clicked)
 
         # handle menu actions
         self._exit_action.triggered.connect(self.__on_exit_action_triggered)
@@ -108,11 +114,43 @@ class ClientServicesWindow(MainWindow):
             self._search_error_label.setVisible(True)
         else:
             self._search_button.setEnabled(False)
+            self.__current_client = found_client
             self._name_label.setText(f"{found_client[1]} {found_client[2]}")
             self._email_label.setText(found_client[3])
 
             for account in found_client[4]:
                 self.__add_account_row(account)
+
+    @Slot(int, int)
+    def __on_account_double_clicked(self, row: int, column: int) -> None:
+        """Handles the cellDoubleClicked event of the account table.
+
+        Args:
+            row (int): The row that was double clicked.
+            column (int): The column that was double clicked.
+        """
+
+        client_data = self.__current_client
+        account_data = client_data[4][row]
+
+        status = self.ACCOUNT_STATUSES[account_data[3]]
+
+        if status == AccountStatus.ACTIVE:
+            client = Client(int(client_data[0]),
+                            f"{client_data[1]} {client_data[2]}",
+                            client_data[3])
+            account = BankAccount(int(account_data[0]),
+                                  Decimal(account_data[2]),
+                                  client,
+                                  status)
+
+            dialog = ClientTransactionDialog(account)
+            result = dialog.exec() # opens the dialog
+
+            if result == 0:
+                account_data[2] = str(account.balance)
+                balance_item = self._account_table.item(row, 1)
+                balance_item.setText(f"${account.balance:,.2f}")
 
     @Slot()
     def __on_exit_action_triggered(self) -> None:
