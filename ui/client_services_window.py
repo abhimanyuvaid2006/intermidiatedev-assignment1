@@ -8,7 +8,9 @@ from PySide6.QtWidgets import QTableWidgetItem
 from account.account_status import AccountStatus
 from account.bank_account import BankAccount
 from account.client import Client
+from ui.about_dialog import AboutDialog
 from ui.base.main_window import MainWindow
+from ui.client_transaction_dialog import ClientTransactionDialog
 
 __author__ = "Abhimanyu"
 __version__ = "1.0.0"
@@ -47,6 +49,7 @@ class ClientServicesWindow(MainWindow):
         # handle menu actions
         self._exit_action.triggered.connect(self.__on_exit_action_triggered)
         self._clear_action.triggered.connect(self.__on_clear_action_triggered)
+        self._about_action.triggered.connect(self.__on_about_action_triggered)
 
         self.__reset_user_interface()
 
@@ -164,6 +167,13 @@ class ClientServicesWindow(MainWindow):
 
         self._client_number_line_edit.setText("")
         self.__reset_user_interface()
+
+    @Slot()
+    def __on_about_action_triggered(self) -> None:
+        """Handles the triggered event of the about action."""
+
+        dialog = AboutDialog()
+        dialog.exec() # opens the dialog
 
     def __load_client_data(self) -> list[list]:
         """Loads client data.
