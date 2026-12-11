@@ -1,6 +1,6 @@
-Welcome to the School Demonstration Setup Wizard
+Welcome to the bancaccount_manager Setup Wizard
 
-Application: School Demonstration
+Application: bankaccount manager
 Version: 1.0
 Publisher: RRC Polytechnic
 Website: https://www.rrc.ca

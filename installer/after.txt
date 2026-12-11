@@ -1,6 +1,6 @@
 School Demonstration - Installation Complete
 
-Thank you for installing School Demonstration, version 1.0.
+Thank you for installing bankaccount manager, version 1.0.
 
 You can launch the application using the Start menu or a desktop shortcut, if one was created during installation.
 
@@ -9,4 +9,4 @@ This application is intended for educational and demonstration purposes.
 For more information about RRC Polytechnic, visit:
 https://www.rrc.ca
 
-Thank you for using School Demonstration!
+Thank you for using bank account manager
