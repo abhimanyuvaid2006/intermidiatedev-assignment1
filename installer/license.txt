@@ -1,4 +1,4 @@
-School Demonstration - Sample Software License
+bankaccount manager
 Version: 1.0
 Publisher: RRC Polytechnic
 Website: https://www.rrc.ca
