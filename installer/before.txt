@@ -1,0 +1,10 @@
+Welcome to the School Demonstration Setup Wizard
+
+Application: School Demonstration
+Version: 1.0
+Publisher: RRC Polytechnic
+Website: https://www.rrc.ca
+
+School Demonstration is an application intended for educational and software development demonstration purposes.
+
+Before continuing, please close any unnecessary applications and review the license information. Follow the on-screen instructions to complete the installation.

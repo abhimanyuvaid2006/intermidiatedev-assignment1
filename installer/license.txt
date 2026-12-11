@@ -1,0 +1,23 @@
+School Demonstration - Sample Software License
+Version: 1.0
+Publisher: RRC Polytechnic
+Website: https://www.rrc.ca
+
+EDUCATIONAL DEMONSTRATION LICENSE (DRAFT)
+
+1. Purpose
+This software is intended for educational, learning, testing, and demonstration purposes.
+
+2. Permitted Use
+Users may install and use the software for educational and non-commercial demonstration purposes, subject to authorization from the applicable rights holder.
+
+3. Ownership
+Ownership of the software and its components remains with their respective rights holders. Third-party components remain subject to their applicable licenses.
+
+4. Disclaimer
+The software is provided "as is," without warranties of any kind, to the extent permitted by applicable law. It is not intended for production use.
+
+5. Liability
+To the extent permitted by applicable law, the applicable rights holders are not responsible for damages arising from the use of this software.
+
+This sample license is for classroom demonstration only. It is not an official RRC Polytechnic license and must be reviewed and approved by the appropriate rights holder before distribution.
