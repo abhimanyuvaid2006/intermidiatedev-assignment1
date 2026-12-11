@@ -2,10 +2,10 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 ; Non-commercial use only.
 
-#define MyAppName "BankAccount Manager"
-#define MyAppVersion "1.0.0"
-#define MyAppPublisher " Abhimanyu"
-#define MyAppURL "www.rrc.ca"
+#define MyAppName "bankaccount manger"
+#define MyAppVersion "1.0"
+#define MyAppPublisher "Abhimanyu vaid"
+#define MyAppURL "www.Yarrow-Mullein Bank Account Manager .com"
 #define MyAppExeName "BankAccountManager.exe"
 #define MyAppAssocName MyAppName + " File"
 #define MyAppAssocExt ".myp"
@@ -16,7 +16,7 @@
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
-AppId={{7C6336A9-8C31-4057-AE93-304A76607EFF}
+AppId={{46442685-CDE2-4940-BD64-26A277850463}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 ;AppVerName={cm:NameAndVersion,{#EscapeConstArgument(MyAppName)},{#EscapeConstArgument(MyAppVersion)}}

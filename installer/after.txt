@@ -1,12 +1,9 @@
-School Demonstration - Installation Complete
+Thank you for installing Yarrow-Mullein Bank Account Manager!
 
-Thank you for installing bankaccount manager, version 1.0.
+Getting Started:
+1. You can start Yarrow-Mullein Bank Account Manager via the shortcut created on your Desktop or from the Start Menu.
 
-You can launch the application using the Start menu or a desktop shortcut, if one was created during installation.
+We recommend that you check for updates regularly to ensure you are using the best version of Yarrow-Mullein Bank Account Manager. Enjoy using our product, and we look forward to supporting your journey!
 
-This application is intended for educational and demonstration purposes.
-
-For more information about RRC Polytechnic, visit:
-https://www.rrc.ca
-
-Thank you for using bank account manager
+Best regards,
+The Yarrow-Mullein Bank Account Manager Team

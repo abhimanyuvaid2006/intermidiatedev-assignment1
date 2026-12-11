@@ -1,10 +1,15 @@
-Welcome to the bancaccount_manager Setup Wizard
+Before You Install Yarrow-Mullein Bank Account Manager
 
-Application: bankaccount manager
-Version: 1.0
-Publisher: RRC Polytechnic
-Website: https://www.rrc.ca
+Thank you for choosing Yarrow-Mullein Bank Account Manager! Before we proceed with the installation, please ensure the following requirements are met:
 
-School Demonstration is an application intended for educational and software development demonstration purposes.
+1. System Requirements:
+- Operating System: Windows 10 or newer
+- RAM: Minimum 4GB
+- Disk Space: Minimum 20GB free space
+- An active internet connection for activation
 
-Before continuing, please close any unnecessary applications and review the license information. Follow the on-screen instructions to complete the installation.
+2. Please close all other applications before starting the installation. This will help in updating system files without interruptions.
+
+3. Ensure you have administrative rights on your computer to install software.
+
+Proceed with the installation by clicking 'Next'. We hope you enjoy using our software!
